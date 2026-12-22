@@ -41,9 +41,8 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--p
 .pill.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 
 /* subject bar */
-.subjects{max-width:760px;margin:0 auto;padding:0 16px 8px;overflow-x:auto;scrollbar-width:none}
-.subjects::-webkit-scrollbar{display:none}
-.subj-in{display:flex;gap:7px;width:max-content;padding-bottom:1px}
+.subjects{max-width:760px;margin:0 auto;padding:0 16px 8px}
+.subj-in{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:1px}
 .subj{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);
   border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 .subj.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
@@ -86,6 +85,7 @@ nav.tabs a.active{color:var(--accent);background:var(--accent-soft)}
 .row .bd b{display:block;font-size:14.5px}
 .row .bd span{color:var(--muted);font-size:13px}
 .row .t{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;padding-top:2px}
+.row .t small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .row.done{opacity:.55}
 .row.done .bd b{text-decoration:line-through}
 
@@ -258,7 +258,7 @@ function chaptersView(){
     return `<a class="row" href="#/ch/${id}">
       <div class="n">${i+1}</div>
       <div class="bd"><b>${c.name}</b><span>${c.tag||c.unit} · ${c.block}</span></div>
-      <div class="t">${done}/${ids.length}<br>done</div></a>`;
+      <div class="t">${done}/${ids.length}<small>done</small></div></a>`;
   }).join('');
   return `<section class="hero"><h1>Thirteen chapters</h1>
     <p>In the order the plan takes them: mechanical first, practice-heavy last. Each one has the formulas, the method, a worked example, the traps, and practice that stays hidden until you tap.</p></section>

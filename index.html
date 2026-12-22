@@ -202,7 +202,7 @@ function planView(){
     const href=b.ch?`#/ch/${b.ch}`:'#/plan';
     return `<div class="row ${done?'done':''}">
       <button class="tick ${done?'on':''}" data-block="${b.n}" aria-label="Mark block done">✓</button>
-      <div class="bd"><b>${b.n}. ${b.title}</b><span>${b.what}</span></div>
+      <div class="bd"><b>${b.ch?`<a href="#/ch/${b.ch}" style="color:inherit">${b.n}. ${b.title} →</a>`:`${b.n}. ${b.title}`}</b><span>${b.what}</span></div>
       <div class="t">${b.time}<br>${b.mins} min</div>
     </div>`;
   }).join('');
